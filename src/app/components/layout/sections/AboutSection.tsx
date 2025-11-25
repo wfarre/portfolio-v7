@@ -69,10 +69,10 @@ const AboutSection = () => {
       scrollTrigger: {
         trigger: textSection.current,
         start: "top top",
-        // end: "+=300%",
-        scrub: 0.05,
+        end: "+=400%", // Significantly increased scroll distance for slower animation
+        scrub: 1, // Softer scrub for smoother feel
         pin: true,
-        pinSpacing: false,
+        pinSpacing: true,
         markers: false,
       },
     });
@@ -80,29 +80,34 @@ const AboutSection = () => {
     tl.to(
       split.words,
       {
-        opacity: 0,
-        duration: 20,
-        stagger: 0.2,
+        opacity: 0.1,
+        stagger: 0.05,
         ease: "power2.out",
+        duration: 1, // Text fades out relatively quickly
       },
-      0 // Start immediately
-    ).fromTo(
-      imageRefs.current,
-      {
-        y: 500,
-      },
-      {
-        duration: 20,
-        y: -(images.length - 1) * 500,
-        stagger: {
-          each: 0.5,
-          grid: "auto",
-          from: "start",
-        },
-        ease: "ease.out",
-      },
-      0 // Start at the same time
+      0
     );
+
+    // Animate images with different speeds for a true parallax effect
+    imageRefs.current.forEach((img, i) => {
+      const speed = 1 + i * 0.1; // Variable speed based on index
+      const yMove = -(images.length * 300) * speed; // Adjust travel distance
+
+      tl.fromTo(
+        img,
+        {
+          y: 800, // Start further down
+          rotation: i % 2 === 0 ? 5 : -5, // Subtle rotation
+        },
+        {
+          y: yMove,
+          rotation: i % 2 === 0 ? -5 : 5, // Rotate slightly as they move
+          ease: "none",
+          duration: 10, // Duration relative to timeline
+        },
+        0
+      );
+    });
   });
 
   ScrollTrigger.refresh();
@@ -110,7 +115,7 @@ const AboutSection = () => {
     <section
       id="about"
       ref={textSection}
-      className="my-40 relative text-center py-20 md:py-40"
+      className="my-24 relative text-center py-20 md:py-40"
     >
       <div
         ref={textWrapper}
@@ -118,15 +123,10 @@ const AboutSection = () => {
       >
         <div className="absolute w-full top-0 left-0 mx-auto bg-gradient-to-br from-pink-500 to-purple-500 bg-clip-text text-transparent ">
           <p>
-            Hi 👋, I am William, a French frontend developer passionate about
-            building beautiful and intuitive web applications. I love bringing
-            to life designs into seamless and delightful user experiences.
-          </p>
-          <p className="mt-4">
-            I used to work in the hospitality industry in Kyoto, Japan for 3
-            years. So, I can speak French, English and Japanese. Now, I am based
-            in Kaohsiung, in the South of Taiwan, where I am currently learning
-            Mandarin.
+            I{"'"}m William, a Frontend Engineer specializing in building
+            accessible, high-performance web applications. With a unique
+            background in hospitality across Japan and Taiwan, I bring a
+            user-centric approach and global perspective to every line of code.
           </p>
         </div>
 
@@ -136,15 +136,10 @@ const AboutSection = () => {
           aria-hidden={true}
         >
           <p>
-            Hi 👋, I am William, a French frontend developer passionate about
-            building beautiful and intuitive web applications. I love bringing
-            to life designs into seamless and delightful user experiences.
-          </p>
-          <p className="mt-4">
-            I used to work in the hospitality industry in Kyoto, Japan for 3
-            years. So, I can speak French, English and Japanese. Now, I am based
-            in Kaohsiung, in the South of Taiwan, where I am currently learning
-            Mandarin.
+            I{"'"}m William, a Frontend Engineer specializing in building
+            accessible, high-performance web applications. With a unique
+            background in hospitality across Japan and Taiwan, I bring a
+            user-centric approach and global perspective to every line of code.
           </p>
         </div>
       </div>

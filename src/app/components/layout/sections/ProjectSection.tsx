@@ -1,8 +1,10 @@
 import React, { useRef } from "react";
 import Card from "../../ui/Card";
+import SpotlightCard from "../../ui/SpotlightCard";
 import { useGSAP } from "@gsap/react";
 import { ScrollTrigger } from "gsap/all";
 import gsap from "gsap";
+
 const projects = [
   {
     picture: "/assets/images/projects/extensions.png",
@@ -168,7 +170,7 @@ const ProjectSection = () => {
     <section
       id="projects"
       ref={sectionRef}
-      className="relative my-40 bg-black z-30"
+      className="relative my-24 bg-black z-30"
     >
       <header
         ref={headerRef}
@@ -183,15 +185,20 @@ const ProjectSection = () => {
       <ul className=" grid lg:grid-cols-2 gap-8 " ref={projectsRef}>
         {projects.map((project, index) => (
           <li ref={cardRef} key={index} className="">
-            <Card
-              links={project.links}
-              image={project.picture}
-              title={project.title}
-              company={project.company}
-              date={project.date}
-              tags={project.tags}
-              color={project.color}
-            />
+            <SpotlightCard
+              className="h-full p-5"
+              spotlightColor={project.color}
+            >
+              <Card
+                links={project.links}
+                image={project.picture}
+                title={project.title}
+                company={project.company}
+                date={project.date}
+                tags={project.tags}
+                color={project.color}
+              />
+            </SpotlightCard>
           </li>
         ))}
       </ul>

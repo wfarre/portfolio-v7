@@ -4,6 +4,7 @@ import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import { ScrollToPlugin, ScrollTrigger } from "gsap/all";
 import React, { useRef, useState } from "react";
+import Magnetic from "../ui/Magnetic";
 
 gsap.registerPlugin(ScrollTrigger, ScrollToPlugin);
 
@@ -22,7 +23,11 @@ const sectionLinks: { id: string; title: string }[] = [
   },
 ];
 
-const Navbar = () => {
+interface NavbarProps {
+  onNavigate: (id: string) => void;
+}
+
+const Navbar = ({ onNavigate }: NavbarProps) => {
   const headerRef = useRef(null);
   const headerTitle = useRef(null);
   const navRef = useRef(null);
@@ -96,17 +101,14 @@ const Navbar = () => {
                 key={"link" + index}
                 className={`${activeSection === link.id ? "opacity-100" : "opacity-75"} cursor-pointer hover:opacity-100 transition-all duration-300 uppercase`}
               >
-                <button
-                  className="cursor-pointer uppercase font-bold"
-                  onClick={() => {
-                    const smoother = getSmoother();
-                    if (smoother) {
-                      smoother.scrollTo(`#${link.id}`, true, "top top");
-                    }
-                  }}
-                >
-                  {link.title}
-                </button>
+                <Magnetic>
+                  <button
+                    className="cursor-pointer uppercase font-bold p-2"
+                    onClick={() => onNavigate(link.id)}
+                  >
+                    {link.title}
+                  </button>
+                </Magnetic>
               </li>
             );
           })}
