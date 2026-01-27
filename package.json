@@ -19,7 +19,7 @@
     "@next/env": "^15.3.5",
     "gsap": "^3.13.0",
     "isomorphic-dompurify": "^2.26.0",
-    "next": "15.3.4",
+    "next": "15.3.8",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
     "resend": "^4.6.0"
